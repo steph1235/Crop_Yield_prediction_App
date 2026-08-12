@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="main-box">
+
+    <h2>Crop Yield Prediction System</h2>
+
+    <p class="text-muted text-center">
+        Input the values of the selected important features below
+    </p>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label>Nitrogen (N) ppm</label>
+            {{ form.nitrogen }}
+        </div>
+
+        <div class="mb-3">
+            <label>Phosphorus (P) ppm</label>
+            {{ form.phosphorus }}
+        </div>
+
+        <div class="mb-3">
+            <label>Potassium (K) ppm</label>
+            {{ form.potassium }}
+        </div>
+
+        <div class="mb-3">
+            <label>Temperature (°C)</label>
+            {{ form.temperature }}
+        </div>
+
+        <div class="mb-3">
+            <label>Humidity (%)</label>
+            {{ form.humidity }}
+        </div>
+
+        <div class="mb-3">
+            <label>Soil pH</label>
+            {{ form.ph }}
+        </div>
+
+        <button class="btn btn-primary w-100">
+            Predict Crop Yield
+        </button>
+
+    </form>
+
+    {% if result %}
+
+        <div class="alert alert-success mt-3">
+            🌾 Predicted Crop Yield : <b>{{ result }} units</b>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
